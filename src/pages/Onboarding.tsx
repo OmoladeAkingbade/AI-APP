@@ -1,6 +1,11 @@
 import React from "react";
 import { useAuth } from "../context/AuthContext";
 import { RedirectToSignIn, SignedIn } from "@neondatabase/neon-js/auth/react";
+import { Card } from "../components/ui/Card";
+import { Select } from "../components/ui/Select";
+import { Textarea } from "../components/ui/TextArea";
+import { Button } from "../components/ui/Button";
+import { ArrowRight } from "lucide-react";
 
 const goalOptions = [
   { value: "bulk", label: "Build Muscle (Bulk)" },
@@ -47,6 +52,27 @@ const splitOptions = [
 const Onboarding = () => {
   const { user } = useAuth();
 
+  const [formData, setFormData] = React.useState({
+    goal: "bulk",
+    experience: "intermediate",
+    daysPerWeek: "4",
+    sessionLenght: "60",
+    equipment: "full_gym",
+    injuries: "",
+    prefferedSplit: "upper_lower",
+  });
+
+  function updateForm(field: string, value: string) {
+    setFormData((prev) => ({
+      ...prev,
+      [field]: value,
+    }));
+  }
+
+  async function handleQuestionnaire(e: React.SubmitEvent<HTMLFormElement>) {
+    e.preventDefault();
+  }
+
   if (!user) {
     // RedirectToSignIn is a component from neon db, they allow us to have a bunch of componets that
     // we can use throughout our app, this one is to redirect d user to the sign in page if they are not authenticated.
@@ -62,6 +88,74 @@ const Onboarding = () => {
           {/* progress indicator */}
 
           {/* step1: questionnaire */}
+
+          <Card variant="bordered">
+            <h1 className="text-2xl font-bold mb-2">Tell us about yourself</h1>
+            <p className="text-[var(--color-muted)] mb-6">
+              Help us create the perfect plan for you
+            </p>
+            <form className="space-y-5" onSubmit={handleQuestionnaire}>
+              <Select
+                id="goal"
+                label="what's your primary goal?"
+                options={goalOptions}
+                value={formData.goal}
+                onChange={(e) => updateForm("goal", e.target.value)}
+              />
+              <Select
+                id="experience"
+                label="Training Experience"
+                options={experienceOptions}
+                value={formData.experience}
+                onChange={(e) => updateForm("experience", e.target.value)}
+              />
+              <div className="grid grid-cols-2 gap-4">
+                <Select
+                  id="daysPerWeek"
+                  label="Days per week"
+                  options={daysOptions}
+                  value={formData.daysPerWeek}
+                  onChange={(e) => updateForm("daysPerWeek", e.target.value)}
+                />
+                <Select
+                  id="sessionLenght"
+                  label="Session Length"
+                  options={sessionOptions}
+                  value={formData.sessionLenght}
+                  onChange={(e) => updateForm("sessionLenght", e.target.value)}
+                />
+              </div>
+              <Select
+                id="equipment"
+                label="What equipment do you have access to?"
+                options={equipmentOptions}
+                value={formData.equipment}
+                onChange={(e) => updateForm("equipment", e.target.value)}
+              />
+              <Select
+                id="prefferedSplit"
+                label="What's your preferred training split?"
+                options={splitOptions}
+                value={formData.prefferedSplit}
+                onChange={(e) => updateForm("prefferedSplit", e.target.value)}
+              />
+              <Textarea
+                id="injuries"
+                label="Any past injuries or medical conditions? (optional)"
+                placeholder="E.g., lower back issues, shoulder impingement"
+                value={formData.injuries}
+                rows={3}
+                onChange={(e) => updateForm("injuries", e.target.value)}
+              />
+
+              <div className="flex gap-3 pt-2">
+                <Button type="submit" className="flex-1 gap-2">
+                  Generate my plan <ArrowRight className="w-4 h-4" />{" "}
+                </Button>
+              </div>
+            </form>
+          </Card>
+
           {/* step2: generating  */}
         </div>
       </div>
