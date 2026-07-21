@@ -1,9 +1,20 @@
-import React from 'react'
+import { useAuth } from "../context/AuthContext";
+import { Navigate } from "react-router";
 
 const Profile = () => {
-  return (
-    <div>Profile Page</div>
-  )
-}
+  const { user, isLoading } = useAuth();
 
-export default Profile
+  const plan = false; //temporary var.
+
+  if (!user && !isLoading) {
+    return <Navigate to="/auth/sign-in" replace />;
+  }
+
+  if (!plan) {
+    return <Navigate to="/onboarding" replace />;
+  }
+
+  return <div>Profile Page</div>;
+};
+
+export default Profile;
