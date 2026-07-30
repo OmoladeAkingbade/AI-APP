@@ -1,0 +1,38 @@
+import { Router, type Request, type Response } from "express";
+
+export const profileRouter = Router();
+
+profileRouter.post("/", async (req: Request, res: Response) => {
+  try {
+    const { userId, ...profileData } = req.body;
+    if (!userId) {
+      return res.status(400).json({ error: "userId is required" });
+    }
+
+    const {
+      goal,
+      experience,
+      daysPerWeek,
+      sessionLength,
+      equipment,
+    //   injuries,
+      preferredSplit,
+    } = profileData;
+
+    if (
+      !goal ||
+      !experience ||
+      !daysPerWeek ||
+      !sessionLength ||
+      !equipment ||
+      !preferredSplit
+    ) {
+      return res.status(400).json({ error: "Missing required profile fields" });
+    }
+  } catch (error) {
+    console.error("Error saving profile request:", error);
+    res
+      .status(500)
+      .json({ error: "Internal Server Error, failed to save profile" });
+  }
+});
