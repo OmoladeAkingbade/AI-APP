@@ -1,4 +1,5 @@
 import { Router, type Request, type Response } from "express";
+import { prisma } from "../lib/prisma";
 
 export const profileRouter = Router();
 
@@ -15,7 +16,7 @@ profileRouter.post("/", async (req: Request, res: Response) => {
       daysPerWeek,
       sessionLength,
       equipment,
-    //   injuries,
+      injuries,
       preferredSplit,
     } = profileData;
 
@@ -29,6 +30,31 @@ profileRouter.post("/", async (req: Request, res: Response) => {
     ) {
       return res.status(400).json({ error: "Missing required profile fields" });
     }
+
+    await prisma.user_profile.upsert({
+      where: { user_id: userId },
+      update: {
+        goal,
+        experience,
+        days_per_week: daysPerWeek,
+        session_length: sessionLength,
+        equipment,
+        injuries: injuries || null,
+        preferred_split: preferredSplit,
+        updated_at: new Date(),
+      },
+      create: {
+        user_id: userId,
+        goal,
+        experience,
+        days_per_week: daysPerWeek,
+        session_length: sessionLength,
+        equipment,
+        injuries: injuries || null,
+        preferred_split: preferredSplit,
+      },
+    });
+    res.json({ success: true, message: "Profile saved successfully" });
   } catch (error) {
     console.error("Error saving profile request:", error);
     res
