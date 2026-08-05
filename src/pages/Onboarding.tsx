@@ -6,6 +6,7 @@ import { Select } from "../components/ui/Select";
 import { Textarea } from "../components/ui/TextArea";
 import { Button } from "../components/ui/Button";
 import { ArrowRight } from "lucide-react";
+import type { userProfile } from "../types";
 
 const goalOptions = [
   { value: "bulk", label: "Build Muscle (Bulk)" },
@@ -50,7 +51,7 @@ const splitOptions = [
 ];
 
 const Onboarding = () => {
-  const { user } = useAuth();
+  const { user, saveProfile } = useAuth();
 
   const [formData, setFormData] = React.useState({
     goal: "bulk",
@@ -71,6 +72,16 @@ const Onboarding = () => {
 
   async function handleQuestionnaire(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
+    const profile: Omit<userProfile, "userId" | "updatedAt"> = {
+      goal: formData.goal as userProfile["goal"],
+      experience: formData.experience as userProfile["experience"],
+      daysPerWeek: parseInt(formData.daysPerWeek),
+      sessionLength: parseInt(formData.sessionLenght),
+      equipment: formData.equipment as userProfile["equipment"],
+      injuries: formData.injuries || null,
+      preferredSplit: formData.prefferedSplit as userProfile["preferredSplit"],
+    };
+    await saveProfile(profile);
   }
 
   if (!user) {
