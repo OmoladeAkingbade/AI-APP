@@ -14,8 +14,8 @@ app.use(cors());
 app.use(cookieParser());
 app.use(express.json());
 
-app.use("api/profile", profileRouter);
-app.use("api/plan", planRouter);
+app.use("/api/profile", profileRouter);
+app.use("/api/plan", planRouter);
 
 app.listen(PORT, () => {
   console.log(`Server is fired up and running on port ${PORT}`);
