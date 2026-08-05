@@ -1,10 +1,14 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import type { User } from "../types";
+import type { User, userProfile } from "../types";
 import { authClient } from "../lib/auth";
+import { api } from "../lib/api";
 
 interface AuthContextType {
   user: User | null;
   isLoading: boolean;
+  saveProfile: (
+    profile: Omit<userProfile, "userId" | "updatedAt">,
+  ) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | null>(null);
@@ -37,8 +41,19 @@ export default function AuthProvider({
     loadUser();
   }, []);
 
+  async function saveProfile(
+    profile: Omit<userProfile, "userId" | "updatedAt">,
+  ) {
+    if (!neonUser) {
+      throw new Error(
+        "User is not authenticated: user must be authenticated to save profile",
+      );
+    }
+    await api.saveProfile(neonUser.id, profile);
+  }
+
   return (
-    <AuthContext.Provider value={{ user: neonUser, isLoading }}>
+    <AuthContext.Provider value={{ user: neonUser, isLoading, saveProfile }}>
       {children}
     </AuthContext.Provider>
   );
