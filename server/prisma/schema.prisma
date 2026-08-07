@@ -12,6 +12,15 @@ datasource db {
   provider = "postgresql"
 }
 
+model training_plans{
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id String @db.Uuid //ref to user_profile; the id of the user who owns this training plan referenced from the user_profile table
+  plan_json Json
+  plan_text String @db.Text
+  version Int @default(1) //version of the training plan
+  @@index([user_id], map: "idx_training_plans_user_id")
+}
+
 model user_profile {
   user_id String @id @db.Uuid
   goal String @db.VarChar(20) 
