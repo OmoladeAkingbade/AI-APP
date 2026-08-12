@@ -36,11 +36,25 @@ planRouter.post("/generate", async (req: Request, res: Response) => {
 
     //we need to create a variable that is going to keep track of the result of our llm query(the resut from the llm will be returned as a json), we will use this variable to store the result of our llm query and then we will use it to create a new plan in the database
 
+    // eslint-disable-next-line no-unassigned-vars
     let planJson;
     const planText = JSON.stringify(planJson, null, 2);
 
 
-    // const newPlan = 
+    const newPlan = await prisma.training_plans.create({
+      data: {
+        user_id: userId,
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        plan_json: planJson as any,
+        plan_text: planText,
+        version: nextVersion,
+      },
+    }); 
+    res.json({ 
+      id: newPlan.id,
+      version: newPlan.version,
+      createdAt: newPlan.created_at,
+     });
 
     // Further logic for generating the plan based on the profile
   } catch (error) {
