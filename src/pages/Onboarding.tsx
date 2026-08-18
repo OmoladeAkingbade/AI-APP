@@ -7,6 +7,7 @@ import { Textarea } from "../components/ui/TextArea";
 import { Button } from "../components/ui/Button";
 import { ArrowRight, Loader2 } from "lucide-react";
 import type { userProfile } from "../types";
+import { useNavigate } from "react-router-dom";
 
 const goalOptions = [
   { value: "bulk", label: "Build Muscle (Bulk)" },
@@ -51,7 +52,7 @@ const splitOptions = [
 ];
 
 const Onboarding = () => {
-  const { user, saveProfile } = useAuth();
+  const { user, saveProfile, generatePlan } = useAuth();
 
   const [formData, setFormData] = React.useState({
     goal: "bulk",
@@ -65,6 +66,8 @@ const Onboarding = () => {
 
   const [isGenerating, setIsGenerating] = useState(false);
   const [error, setError] = useState("");
+
+  const navigate = useNavigate();
 
   function updateForm(field: string, value: string) {
     setFormData((prev) => ({
@@ -88,6 +91,8 @@ const Onboarding = () => {
     try {
       await saveProfile(profile);
       setIsGenerating(true);
+      await generatePlan();
+      navigate("/profile");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to save profile");
     } finally {
