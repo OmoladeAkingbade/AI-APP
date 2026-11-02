@@ -10,6 +10,24 @@ async function post(path: string, body: object) {
     body: JSON.stringify(body),
   });
   if (!res.ok) {
+    const body = await res.json().catch(() => ({}));
+    const message = [
+      body.error,
+      body.details,
+    ]
+      .filter((value): value is string => typeof value === "string")
+      .join(": ");
+    throw new Error(
+      message || `Request failed (${res.status})`,
+    );
+  }
+  return res.json();
+}
+
+async function get(path: string) {
+  const res = await fetch(`${BASE_URL}/api/${path}`);
+
+  if (!res.ok) {
     throw new Error(
       (await res.json().catch(() => ({}))).error || "Request failed",
     );
@@ -27,5 +45,9 @@ export const api = {
 
   generatePlan: (userId: string) => {
     return post("plan/generate", { userId });
+  },
+
+  getCurrentPlan: (userId: string) => {
+    return get(`plan/current?userId=${userId}`);
   },
 };
