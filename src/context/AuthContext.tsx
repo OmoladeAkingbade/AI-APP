@@ -9,6 +9,7 @@ interface AuthContextType {
   saveProfile: (
     profile: Omit<userProfile, "userId" | "updatedAt">,
   ) => Promise<void>;
+  generatePlan: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | null>(null);
@@ -52,8 +53,18 @@ export default function AuthProvider({
     await api.saveProfile(neonUser.id, profile);
   }
 
+  async function generatePlan() {
+    if (!neonUser) {
+      throw new Error(
+        "User is not authenticated: user must be authenticated to generate plan",
+      );
+    }
+    await api.generatePlan(neonUser.id);
+  }
   return (
-    <AuthContext.Provider value={{ user: neonUser, isLoading, saveProfile }}>
+    <AuthContext.Provider
+      value={{ user: neonUser, isLoading, saveProfile, generatePlan }}
+    >
       {children}
     </AuthContext.Provider>
   );

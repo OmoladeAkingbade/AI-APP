@@ -1,5 +1,6 @@
 import { Router, type Request, type Response } from "express";
 import { prisma } from "../lib/prisma";
+import { generateTrainingPlan } from "../lib/ai";
 
 export const planRouter = Router();
 
@@ -35,11 +36,19 @@ planRouter.post("/generate", async (req: Request, res: Response) => {
     const nextVersion = latestPlan ? latestPlan.version + 1 : 1;
 
     //we need to create a variable that is going to keep track of the result of our llm query(the resut from the llm will be returned as a json), we will use this variable to store the result of our llm query and then we will use it to create a new plan in the database
-
-    // eslint-disable-next-line no-unassigned-vars
     let planJson;
-    const planText = JSON.stringify(planJson, null, 2);
 
+    try {
+      planJson = await generateTrainingPlan(profile);
+    } catch (error) {
+      console.error("AI generation failed:", error);
+      return res.status(500).json({
+        error: "failed to generate training plan. Please try again",
+        details: error instanceof Error ? error.message : "Unknown error",
+      });
+    }
+
+    const planText = JSON.stringify(planJson, null, 2);
 
     const newPlan = await prisma.training_plans.create({
       data: {
@@ -49,12 +58,12 @@ planRouter.post("/generate", async (req: Request, res: Response) => {
         plan_text: planText,
         version: nextVersion,
       },
-    }); 
-    res.json({ 
+    });
+    res.json({
       id: newPlan.id,
       version: newPlan.version,
       createdAt: newPlan.created_at,
-     });
+    });
 
     // Further logic for generating the plan based on the profile
   } catch (error) {

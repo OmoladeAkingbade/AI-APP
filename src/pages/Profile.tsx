@@ -4,7 +4,7 @@ import { Navigate } from "react-router";
 const Profile = () => {
   const { user, isLoading } = useAuth();
 
-  const plan = false; //temporary var.
+  const plan = true; //temporary var.
 
   if (!user && !isLoading) {
     return <Navigate to="/auth/sign-in" replace />;
