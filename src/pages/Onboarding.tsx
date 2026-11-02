@@ -94,7 +94,11 @@ const Onboarding = () => {
       await generatePlan();
       navigate("/profile");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to save profile");
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Failed to save profile or generate your plan",
+      );
     } finally {
       setIsGenerating(false);
     }
@@ -125,6 +129,11 @@ const Onboarding = () => {
               <p className="text-[var(--color-muted)] mb-6">
                 Help us create the perfect plan for you
               </p>
+              {error && (
+                <p className="mb-4 text-sm text-red-600" role="alert">
+                  {error}
+                </p>
+              )}
               <form className="space-y-5" onSubmit={handleQuestionnaire}>
                 <Select
                   id="goal"

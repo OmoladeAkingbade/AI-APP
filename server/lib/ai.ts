@@ -56,7 +56,8 @@ export async function generateTrainingPlan(
 
   try {
     const completion = await openai.chat.completions.create({
-      model: "google/gemma-4-26b-a4b-it:free", //check open router for available free models
+      // model: "google/gemma-4-26b-a4b-it:free", //check open router for available free models,
+      model: "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
       messages: [
         {
           role: "system",

@@ -15,3 +15,36 @@ export interface userProfile {
   preferredSplit: "full_body" | "upper_lower" | "ppl" | "custom";
   updatedAt: string;
 }
+
+export interface TrainingPlan {
+  id: string;
+  userId: string;
+  overview: PlanOverview; //for what the plan will be looking like
+  weeklySchedule: DaySchedule[]; //for what a user need to work on a daily basis.
+  progression: string;
+  version: number;
+  createdAt: Date;
+}
+
+export interface PlanOverview {
+  goal: string;
+  frequency: string;
+  split: string;
+  notes: string;
+}
+
+export interface DaySchedule {
+  day: string;
+  focus: string;
+  exercises: Exercise[];
+}
+
+export interface Exercise {
+  name: string;
+  sets: number;
+  reps: string;
+  rest: string;
+  rpe: number;
+  notes?: string | null;
+  alternatives?: string[] | null;
+}
