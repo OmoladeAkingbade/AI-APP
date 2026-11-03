@@ -82,7 +82,7 @@ export default function AuthProvider({
     } finally {
       isRefreshingRef.current = false;
     }
-  }, [neonUser]);
+  }, [neonUser?.id]);
 
   async function saveProfile(
     profile: Omit<userProfile, "userId" | "updatedAt">,
