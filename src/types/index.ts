@@ -23,7 +23,7 @@ export interface TrainingPlan {
   weeklySchedule: DaySchedule[]; //for what a user need to work on a daily basis.
   progression: string;
   version: number;
-  createdAt: Date;
+  createdAt: string;
 }
 
 export interface PlanOverview {

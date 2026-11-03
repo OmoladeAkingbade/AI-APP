@@ -53,6 +53,17 @@ export default function AuthProvider({
     loadUser();
   }, []);
 
+  useEffect(() => {
+    if (!isLoading) {
+      if (neonUser?.id) {
+        refreshData();
+      } else {
+        setPlan(null);
+      }
+      setIsLoading(false);
+    }
+  }, [neonUser?.id, isLoading,]);
+
   // refresh memoise
   // func to fetch the most up to date profile and most up to date plan
   const refreshData = useCallback(async () => {
