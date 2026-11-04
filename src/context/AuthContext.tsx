@@ -32,7 +32,35 @@ export default function AuthProvider({
   const [neonUser, setNeonUser] = useState<any>(null);
   const [plan, setPlan] = useState<TrainingPlan | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const isRefreshingRef = useRef(false);
+  const planRequestRef = useRef<Promise<void> | null>(null);
+
+  const loadPlan = useCallback((userId: string) => {
+    if (planRequestRef.current) return planRequestRef.current;
+
+    const request = (async () => {
+      try {
+        const planData = await api.getCurrentPlan(userId).catch(() => null);
+        if (planData) {
+          setPlan({
+            id: planData.id,
+            userId: planData.userId,
+            overview: planData.planJson.overview,
+            weeklySchedule: planData.planJson.weeklySchedule,
+            progression: planData.planJson.progression,
+            version: planData.planJson.version,
+            createdAt: planData.createdAt,
+          });
+        }
+      } catch (error) {
+        console.error("Error refreshing data:", error);
+      } finally {
+        planRequestRef.current = null;
+      }
+    })();
+
+    planRequestRef.current = request;
+    return request;
+  }, []);
 
   useEffect(() => {
     async function loadUser() {
@@ -40,6 +68,7 @@ export default function AuthProvider({
         const result = await authClient.getSession();
         if (result && result.data?.user) {
           setNeonUser(result.data.user);
+          await loadPlan(result.data.user.id);
         } else {
           setNeonUser(null);
         }
@@ -51,49 +80,12 @@ export default function AuthProvider({
       }
     }
     loadUser();
-  }, []);
+  }, [loadPlan]);
 
-  useEffect(() => {
-    if (!isLoading) {
-      if (neonUser?.id) {
-        refreshData();
-      } else {
-        setPlan(null);
-      }
-      setIsLoading(false);
-    }
-  }, [neonUser?.id, isLoading,]);
-
-  // refresh memoise
-  // func to fetch the most up to date profile and most up to date plan
   const refreshData = useCallback(async () => {
-    if (!neonUser || isRefreshingRef.current) return;
-
-    isRefreshingRef.current = true;
-
-    try {
-      //fecth profile
-      // const profileData =
-
-      //fetch plan
-      const planData = await api.getCurrentPlan(neonUser.id).catch(() => null);
-      if (planData) {
-        setPlan({
-          id: planData.id,
-          userId: planData.userId,
-          overview: planData.planJson.overview,
-          weeklySchedule: planData.planJson.weeklySchedule,
-          progression: planData.planJson.progression,
-          version: planData.planJson.version,
-          createdAt: planData.createdAt,
-        });
-      }
-    } catch (error) {
-      console.error("Error refreshing data:", error);
-    } finally {
-      isRefreshingRef.current = false;
-    }
-  }, [neonUser?.id]);
+    if (!neonUser?.id) return;
+    await loadPlan(neonUser.id);
+  }, [neonUser, loadPlan]);
 
   async function saveProfile(
     profile: Omit<userProfile, "userId" | "updatedAt">,

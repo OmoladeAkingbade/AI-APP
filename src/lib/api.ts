@@ -25,7 +25,7 @@ async function post(path: string, body: object) {
 }
 
 async function get(path: string) {
-  const res = await fetch(`${BASE_URL}/api/${path}`);
+  const res = await fetch(`${BASE_URL}/api/${path}`, { cache: "no-store" });
 
   if (!res.ok) {
     throw new Error(
