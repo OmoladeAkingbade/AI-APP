@@ -1,7 +1,8 @@
-import { RefreshCcw } from "lucide-react";
+import { Calendar, Dumbbell, RefreshCcw, Target, TrendingUp } from "lucide-react";
 import { Button } from "../components/ui/Button";
 import { useAuth } from "../context/AuthContext";
 import { Navigate } from "react-router";
+import { Card } from "../components/ui/Card";
 
 const Profile = () => {
   const { user, isLoading, plan } = useAuth();
@@ -11,7 +12,6 @@ const Profile = () => {
   if (!user && !isLoading) {
     return <Navigate to="/auth/sign-in" replace />;
   }
-
 
   if (!plan) {
     return <Navigate to="/onboarding" replace />;
@@ -39,6 +39,48 @@ const Profile = () => {
             <RefreshCcw className="w-4 h-4" />
             Regenerate Plan
           </Button>
+        </div>
+
+        <div className="grid md:grid-cols-4 gap-4 mb-8">
+          <Card variant="bordered" className="flex items-center gap-3">
+            <div>
+              <Target className="w-5 h-5 text-[var(--color-accent)]" />
+            </div>
+            <div>
+              <p className="text-xs text-[var(--color-muted)]">Goal</p>
+              <p className="font-medium text-sm">{plan?.overview.goal}</p>
+            </div>
+          </Card>
+
+          <Card variant="bordered" className="flex items-center gap-3">
+            <div>
+              <Calendar className="w-5 h-5 text-[var(--color-accent)]" />
+            </div>
+            <div>
+              <p className="text-xs text-[var(--color-muted)]">Frequency</p>
+              <p className="font-medium text-sm">{plan?.overview.frequency}</p>
+            </div>
+          </Card>
+
+          <Card variant="bordered" className="flex items-center gap-3">
+            <div>
+              <Dumbbell className="w-5 h-5 text-[var(--color-accent)]" />
+            </div>
+            <div>
+              <p className="text-xs text-[var(--color-muted)]">Split</p>
+              <p className="font-medium text-sm">{plan?.overview.split}</p>
+            </div>
+          </Card>
+
+          <Card variant="bordered" className="flex items-center gap-3">
+            <div>
+              <TrendingUp className="w-5 h-5 text-[var(--color-accent)]" />
+            </div>
+            <div>
+              <p className="text-xs text-[var(--color-muted)]">Version</p>
+              <p className="font-medium text-sm">{plan?.version}</p>
+            </div>
+          </Card>
         </div>
       </div>
     </div>)
