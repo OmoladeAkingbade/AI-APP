@@ -3,6 +3,7 @@ import { Button } from "../components/ui/Button";
 import { useAuth } from "../context/AuthContext";
 import { Navigate } from "react-router";
 import { Card } from "../components/ui/Card";
+import { PlanDisplay } from "../components/plan/PlanDisplay";
 
 const Profile = () => {
   const { user, isLoading, plan } = useAuth();
@@ -82,6 +83,20 @@ const Profile = () => {
             </div>
           </Card>
         </div>
+
+        {/* plan notes */}
+
+        <Card variant="bordered" className="mb-8">
+
+          <h2 className="text-lg font-semibold mb-2">Program Notes</h2>
+          <p className="text-sm text-[var(--color-muted)] leading-relaxed">{plan?.overview.notes}</p>
+
+        </Card>
+
+        {/* weekly schedule */}
+        <h2 className="text-xl font-semibold mb-4">Weekly Schedule</h2>
+        <PlanDisplay weeklySchedule={plan?.weeklySchedule || []} />
+
       </div>
     </div>)
 };
