@@ -78,7 +78,7 @@ function DayCard({ schedule }: { schedule: DaySchedule }) {
 
 export function PlanDisplay({ weeklySchedule }: PlanDisplayProps) {
     return (
-        <div>
+        <div className="space-y-6 mb-8">
             {weeklySchedule.map((schedule, key) => (
                 <DayCard key={key} schedule={schedule} />
             ))}

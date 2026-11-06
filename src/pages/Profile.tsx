@@ -97,6 +97,12 @@ const Profile = () => {
         <h2 className="text-xl font-semibold mb-4">Weekly Schedule</h2>
         <PlanDisplay weeklySchedule={plan?.weeklySchedule || []} />
 
+        <Card variant="bordered" className="mb-8">
+
+          <h2 className="text-lg font-semibold mb-2">Progression Strategy</h2>
+          <p className="text-sm text-[var(--color-muted)] leading-relaxed">{plan?.progression}</p>
+
+        </Card>
       </div>
     </div>)
 };
