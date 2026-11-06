@@ -6,7 +6,7 @@ import { Card } from "../components/ui/Card";
 import { PlanDisplay } from "../components/plan/PlanDisplay";
 
 const Profile = () => {
-  const { user, isLoading, plan } = useAuth();
+  const { user, isLoading, plan, generatePlan } = useAuth();
 
   // const plan = true; //temporary var.
 
@@ -36,7 +36,7 @@ const Profile = () => {
             <h1 className="text-3xl font-bold mb-1"> Your Training Plan</h1>
             <p className="text-[var(--color-muted)]"> Version {plan?.version} * created {plan ? formatDate(plan.createdAt) : ""}</p>
           </div>
-          <Button variant="secondary" className="gap-2" >
+          <Button variant="secondary" className="gap-2" onClick={() => generatePlan()}>
             <RefreshCcw className="w-4 h-4" />
             Regenerate Plan
           </Button>
@@ -97,6 +97,12 @@ const Profile = () => {
         <h2 className="text-xl font-semibold mb-4">Weekly Schedule</h2>
         <PlanDisplay weeklySchedule={plan?.weeklySchedule || []} />
 
+        <Card variant="bordered" className="mb-8">
+
+          <h2 className="text-lg font-semibold mb-2">Progression Strategy</h2>
+          <p className="text-sm text-[var(--color-muted)] leading-relaxed">{plan?.progression}</p>
+
+        </Card>
       </div>
     </div>)
 };
