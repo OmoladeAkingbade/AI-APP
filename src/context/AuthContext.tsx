@@ -47,7 +47,7 @@ export default function AuthProvider({
             overview: planData.planJson.overview,
             weeklySchedule: planData.planJson.weeklySchedule,
             progression: planData.planJson.progression,
-            version: planData.planJson.version,
+            version: planData.version,
             createdAt: planData.createdAt,
           });
         }

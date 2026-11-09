@@ -36,7 +36,7 @@ const Profile = () => {
             <h1 className="text-3xl font-bold mb-1"> Your Training Plan</h1>
             <p className="text-[var(--color-muted)]"> Version {plan?.version} * created {plan ? formatDate(plan.createdAt) : ""}</p>
           </div>
-          <Button variant="secondary" className="gap-2" onClick={() => generatePlan()}>
+          <Button variant="secondary" className="gap-2" onClick={async () => await generatePlan()}>
             <RefreshCcw className="w-4 h-4" />
             Regenerate Plan
           </Button>
